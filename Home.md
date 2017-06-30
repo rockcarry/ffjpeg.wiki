@@ -60,7 +60,7 @@ dct 模块实现了 8x8 二维 dct 正变换和逆变换，接口定义如下：
 
 
 ### huffman
-Huffman 模块实现了 jpeg 标准的范式哈夫曼编码：
+Huffman 模块实现了 jpeg 标准的范式哈夫曼编解码：
 
     void huffman_stat_freq(HUFCODEITEM codelist[256], void *stream);
     void huffman_encode_init(HUFCODEC *phc, int flag);
@@ -144,7 +144,7 @@ huffman 编解码的时候，还需要涉及到 category_encode / category_decod
 * yuv <-> rgb 转换有优化空间（饱和运算可以用汇编优化）
 * zigzag 可以优化，用索引去找数据，减少内存拷贝
 * huffman 解码和 bitstr 操作看能否优化下了
-
+* quant 操作可以和 dct 做到一起（dct 的快速算法会乘上一个系数矩阵）
 
 ---------
 rockcarry
